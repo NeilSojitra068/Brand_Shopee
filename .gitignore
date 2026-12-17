@@ -1,0 +1,21 @@
+# Dependencies & Build Outputs
+node_modules
+**/node_modules
+.next
+**/.next
+out
+**/out
+
+# Environment & Secrets
+.env
+.env.local
+.env*.local
+**/.env
+**/.env.local
+**/.env*.local
+
+# TypeScript & Next.js generated files
+*.tsbuildinfo
+**/*.tsbuildinfo
+next-env.d.ts
+**/next-env.d.ts

@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Add &amp; Edit Product — Brand Shopee Owner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F5E3B',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5300',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#602612',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7D3C26',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#665D54',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEE0D4',
+        'light-on-secondary-container': '#372F27',
+        'light-tertiary': '#003F3F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D2ECEC',
+        'light-on-tertiary-container': '#002020',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#F6DDD6',
+        'light-on-surface-variant': '#54433E',
+        'light-outline': '#86736D',
+        'light-outline-variant': '#D9C1BB',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB59D',
+        'dark-primary': '#FFB59D',
+        'dark-on-primary': '#561F0B',
+        'dark-primary-container': '#7D3C26',
+        'dark-on-primary-container': '#FFDBD0',
+        'dark-secondary': '#D1C4B9',
+        'dark-on-secondary': '#372F27',
+        'dark-secondary-container': '#50483F',
+        'dark-on-secondary-container': '#EEE0D4',
+        'dark-tertiary': '#8ED2D2',
+        'dark-on-tertiary': '#003737',
+        'dark-tertiary-container': '#005858',
+        'dark-on-tertiary-container': '#AAEFEE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#54433E',
+        'dark-on-surface-variant': '#D9C1BB',
+        'dark-outline': '#A18C86',
+        'dark-outline-variant': '#54433E',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#904B34',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,500;0,600;1,400;1,500&amp;family=Poppins:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto md:max-w-2xl bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Task Flow Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant/60 px-gutter-lg h-14 flex items-center justify-between">
+      <a href="#back" aria-label="Back to products" class="inline-flex items-center justify-center w-11 h-11 -ml-2 text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+      </a>
+      <h1 class="font-label text-label-lg uppercase tracking-wider text-light-on-surface" data-design-text-token="label-lg">Add Product</h1>
+      <button type="button" class="font-label text-label-md uppercase text-light-primary px-gutter-sm py-gutter-xs" data-design-text-token="label-md">
+        Save
+      </button>
+    </header>
+
+    <main class="flex-1 px-gutter-lg pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Multiple Image Upload (Camera & Gallery Workflow) -->
+      <section aria-label="Product Photos" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Product Photos</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tap star to set cover · Use arrows to reorder</p>
+          </div>
+          <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">3 / 6</span>
+        </div>
+
+        <!-- Smartphone Camera & Gallery Buttons -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="min-h-[48px] px-gutter-md rounded-sm bg-light-primary text-light-on-primary inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px]">photo_camera</span>
+            <span class="font-label text-label-md uppercase" data-design-text-token="label-md">Take Photo</span>
+          </button>
+          <button type="button" class="min-h-[48px] px-gutter-md rounded-sm border border-light-on-surface bg-light-surface-container-lowest text-light-on-surface inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px]">photo_library</span>
+            <span class="font-label text-label-md uppercase" data-design-text-token="label-md">From Gallery</span>
+          </button>
+        </div>
+
+        <!-- Uploaded Images Preview Grid with Cover, Reorder, Remove, Progress & Retry -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <!-- Photo 1: Cover Selected -->
+          <div class="relative aspect-[3/4] rounded-sm overflow-hidden border-2 border-light-primary bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxpwnmYGuXjGqLOtFJMYJmoWjCU--ikkFAo6l_NnolKMG-dR_Xle2peEA5GvnYDcsSD4cw50qrkto6TBt6bR_en-YdXQKdxZPsamObIGtjSz8PuLaFw5KxDVRTzZtz-m53Mw-p_yh0yX_mnMuzqC0x47MEJMi86JzUVyRYzugFpfpKJiKR4J3RpZ2TVUeNOI2QWuX9Edmz4Lg0bTT3L9uvu032Aghuq3ty1QrGNqUbEmW9h7dythBZfJD5fqVt" alt="Cover photo preview" class="w-full h-full object-cover object-top">
+            <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-sm uppercase" data-design-text-token="label-sm">Cover</span>
+            <button type="button" aria-label="Remove photo 1" class="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-light-on-surface/80 text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[15px]">close</span>
+            </button>
+            <div class="absolute bottom-1.5 inset-x-1.5 flex items-center justify-between gap-1">
+              <button type="button" aria-label="Move right" class="w-7 h-7 rounded-sm bg-light-surface/90 text-light-on-surface flex items-center justify-center ml-auto">
+                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Photo 2: Uploading Progress State -->
+          <div class="relative aspect-[3/4] rounded-sm overflow-hidden border border-light-outline-variant bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAovcLMjxf74Yu3sIW1ezLTF8XAS-mkmodj73P3gdmvflF6ZYNVKlzefzrsQXU8CwC3kuis0Ls_UUXkEcwyDi7EKVi73SpzFkRDGdHNbsunepWabNZPOkJAo6gBwfxU2gJ7juKWf1SaEsAqFdZRWSxMFLRgN_PuL9rjxrj26jfxeD_2g7FK6n-L9w9-EkDenuaO3zaiKHzi6LkchJHcjlgMjZmMyVoU0oVmwNasZi9qxQ_HF2uosQXG1wIrQH3kxUzk" alt="Detail photo uploading" class="w-full h-full object-cover opacity-50">
+            <div class="absolute inset-0 bg-light-on-surface/80 flex flex-col items-center justify-center p-2 gap-1 text-light-on-primary">
+              <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">72%</span>
+              <div class="w-full h-1.5 rounded-full bg-light-surface/30 overflow-hidden">
+                <div class="w-3/4 h-full bg-light-surface"></div>
+              </div>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Uploading</span>
+            </div>
+          </div>
+
+          <!-- Photo 3: Error / Retry State -->
+          <div class="relative aspect-[3/4] rounded-sm overflow-hidden border border-light-error bg-light-error-container flex flex-col items-center justify-center p-2 text-center gap-1">
+            <span class="material-symbols-outlined text-[22px] text-light-on-error-container">error</span>
+            <span class="font-label text-label-sm text-light-on-error-container" data-design-text-token="label-sm">Failed</span>
+            <button type="button" class="mt-1 px-2 py-1 rounded-sm bg-light-error text-light-on-error font-label text-label-sm uppercase" data-design-text-token="label-sm">
+              Retry
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Details Form -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Product Details</h2>
+
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Product Name</span>
+          <input type="text" value="Ivory Chanderi Zari Straight Kurti" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <!-- Brand Selection -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Brand</span>
+          <select class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option selected>W</option>
+            <option>Biba</option>
+            <option>Wishful</option>
+            <option>Jaipore</option>
+          </select>
+        </label>
+
+        <!-- Selling & Original Price -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Selling Price (₹)</span>
+            <input type="number" inputmode="numeric" value="2499" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Original Price (₹)</span>
+            <input type="number" inputmode="numeric" value="3299" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md tabular-nums">
+          </label>
+        </div>
+
+        <!-- Fabric, Colour, Style -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Fabric</span>
+            <input type="text" value="Chanderi" class="w-full min-h-[44px] px-gutter-sm py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Colour</span>
+            <input type="text" value="Ivory" class="w-full min-h-[44px] px-gutter-sm py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Style</span>
+            <input type="text" value="Straight" class="w-full min-h-[44px] px-gutter-sm py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+          </label>
+        </div>
+
+        <!-- Description -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Description</span>
+          <textarea rows="3" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface">Soft ivory Chanderi silk-blend kurti featuring delicate tonal zari embroidery along the neckline and sleeves.</textarea>
+        </label>
+      </section>
+
+      <!-- Size & Bust Availability -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Sizes &amp; Bust Availability</h2>
+        <div class="flex flex-col gap-gutter-xs">
+          <label class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 flex items-center justify-between min-h-[48px]">
+            <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">XS · 34&#34; Bust</span>
+            <input type="checkbox" checked class="w-5 h-5 rounded-sm text-light-primary border-light-outline focus:ring-light-primary">
+          </label>
+          <label class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 flex items-center justify-between min-h-[48px]">
+            <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">S · 36&#34; Bust</span>
+            <input type="checkbox" checked class="w-5 h-5 rounded-sm text-light-primary border-light-outline focus:ring-light-primary">
+          </label>
+          <label class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 flex items-center justify-between min-h-[48px]">
+            <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">M · 38&#34; Bust</span>
+            <input type="checkbox" checked class="w-5 h-5 rounded-sm text-light-primary border-light-outline focus:ring-light-primary">
+          </label>
+          <label class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 flex items-center justify-between min-h-[48px]">
+            <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">L · 40&#34; Bust</span>
+            <input type="checkbox" class="w-5 h-5 rounded-sm text-light-primary border-light-outline focus:ring-light-primary">
+          </label>
+          <label class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 flex items-center justify-between min-h-[48px]">
+            <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">XL · 42&#34; Bust</span>
+            <input type="checkbox" checked class="w-5 h-5 rounded-sm text-light-primary border-light-outline focus:ring-light-primary">
+          </label>
+          <label class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 flex items-center justify-between min-h-[48px]">
+            <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">XXL · 44&#34; Bust</span>
+            <input type="checkbox" checked class="w-5 h-5 rounded-sm text-light-primary border-light-outline focus:ring-light-primary">
+          </label>
+          <label class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 flex items-center justify-between min-h-[48px]">
+            <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">XXXL · 46&#34; Bust</span>
+            <input type="checkbox" class="w-5 h-5 rounded-sm text-light-primary border-light-outline focus:ring-light-primary">
+          </label>
+        </div>
+      </section>
+
+      <!-- Featured & Visibility Toggles -->
+      <section class="p-gutter-lg rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 flex flex-col gap-gutter-md">
+        <label class="flex items-center justify-between min-h-[36px]">
+          <span class="font-body text-body-md font-medium" data-design-text-token="body-md">Feature on Homepage</span>
+          <input type="checkbox" checked class="w-5 h-5 rounded-sm text-light-primary border-light-outline focus:ring-light-primary">
+        </label>
+        <label class="flex items-center justify-between min-h-[36px]">
+          <span class="font-body text-body-md font-medium" data-design-text-token="body-md">Visible in Customer Catalogue</span>
+          <input type="checkbox" checked class="w-5 h-5 rounded-sm text-light-primary border-light-outline focus:ring-light-primary">
+        </label>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Save Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-40 bg-light-surface border-t border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] px-gutter-xl py-gutter-md rounded-sm bg-light-primary text-light-on-primary uppercase tracking-wider">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Publish to Catalogue</span>
+      </button>
+    </div>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Brand Shopee — Women&#39;s Ethnic Wear Boutique</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F5E3B',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5300',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#602612',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7D3C26',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#665D54',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEE0D4',
+        'light-on-secondary-container': '#372F27',
+        'light-tertiary': '#003F3F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D2ECEC',
+        'light-on-tertiary-container': '#002020',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#F6DDD6',
+        'light-on-surface-variant': '#54433E',
+        'light-outline': '#86736D',
+        'light-outline-variant': '#D9C1BB',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB59D',
+        'dark-primary': '#FFB59D',
+        'dark-on-primary': '#561F0B',
+        'dark-primary-container': '#7D3C26',
+        'dark-on-primary-container': '#FFDBD0',
+        'dark-secondary': '#D1C4B9',
+        'dark-on-secondary': '#372F27',
+        'dark-secondary-container': '#50483F',
+        'dark-on-secondary-container': '#EEE0D4',
+        'dark-tertiary': '#8ED2D2',
+        'dark-on-tertiary': '#003737',
+        'dark-tertiary-container': '#005858',
+        'dark-on-tertiary-container': '#AAEFEE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#54433E',
+        'dark-on-surface-variant': '#D9C1BB',
+        'dark-outline': '#A18C86',
+        'dark-outline-variant': '#54433E',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#904B34',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,500;0,600;1,400;1,500&amp;family=Poppins:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto md:max-w-3xl lg:max-w-6xl bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Promotional Announcement Banner -->
+    <div class="bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm text-center">
+      <p class="font-label text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">
+        Festive Chanderi Edit Now In Store · Visit Today
+      </p>
+    </div>
+
+    <!-- Mobile Sticky Header -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 border-b border-light-outline-variant/60 px-gutter-lg h-14 flex items-center justify-between">
+      <button type="button" aria-label="Open menu" class="inline-flex items-center justify-center w-11 h-11 -ml-2 text-light-on-surface hover:text-light-primary">
+        <span class="material-symbols-outlined text-[22px]">menu</span>
+      </button>
+      <a href="#top" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface" data-design-text-token="label-lg">
+        BRAND SHOPEE
+      </a>
+      <div class="flex items-center gap-1 -mr-2">
+        <button type="button" aria-label="Search catalogue" class="inline-flex items-center justify-center w-11 h-11 text-light-on-surface hover:text-light-primary">
+          <span class="material-symbols-outlined text-[22px]">search</span>
+        </button>
+        <button type="button" aria-label="Wishlist" class="inline-flex items-center justify-center w-11 h-11 text-light-on-surface hover:text-light-primary">
+          <span class="material-symbols-outlined text-[22px]">favorite</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col gap-section">
+
+      <!-- Editorial Hero Section -->
+      <section class="relative w-full">
+        <div class="relative aspect-[3/4] md:aspect-[16/9] w-full overflow-hidden bg-light-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBeoquPkE-LZJxDcMAGZUt-y8Ne-rodzZz4NG6d0Ya9fin3MhsK8f1fLqaEZCn-V3XECTJZz84ue8kzT1i51I65VnWlB6hjVMKG-be2tzwz9Ep2_roiBRWLOM0B8OuYAl7PpK9r7dZ9Civ1P5P9UMDnGW5jhToRHaBLuUgTfTBNIQZI-33HEoOc8C6IB4iWPtVTQN1akGMJJ6k-d8a8OQvVMJv0yamMu8dWvWzTrDjjXARoenbgnTLgRXU8_KCWSw" alt="Woman wearing an ivory and gold Chanderi silk kurti from Brand Shopee" class="w-full h-full object-cover object-top">
+          <div class="absolute inset-0 bg-gradient-to-t from-light-on-surface/90 via-light-on-surface/50 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-gutter-xl text-light-on-primary flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-primary" data-design-text-token="label-sm">
+              NEW SEASON · W · BIBA · WISHFUL
+            </span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-balance" data-design-text-token="display-lg-mobile">
+              Grace in Every <span class="italic font-normal">Weave</span>
+            </h1>
+            <p class="font-body text-body-md text-light-on-primary/95 max-w-prose text-pretty" data-design-text-token="body-md">
+              Curated kurtis &amp; festive sets. Browse online, experience the fabric in our boutique.
+            </p>
+            <div class="pt-gutter-sm flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-primary -->
+              <a href="#new-arrivals" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-xl py-gutter-md rounded-sm bg-light-primary text-light-on-primary uppercase tracking-wider transition-colors duration-state-change hover:bg-light-primary-container">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Catalogue</span>
+              </a>
+              <a href="#visit-store" class="inline-flex items-center justify-center min-h-[44px] px-gutter-sm py-gutter-sm border-b border-light-on-primary text-light-on-primary uppercase tracking-wider">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Visit Boutique</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Brands -->
+      <section class="px-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Featured Brands</h2>
+          <a href="#catalogue" class="font-label text-label-md uppercase border-b border-light-on-surface text-light-on-surface pb-0.5" data-design-text-token="label-md">All Brands</a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+          <a href="#brand-w" class="p-gutter-lg bg-light-surface-container-low rounded-sm border border-light-outline-variant/60 flex flex-col items-center justify-center text-center gap-gutter-xs hover:bg-light-surface-container">
+            <span class="font-headline text-headline-md tracking-widest text-light-on-surface" data-design-text-token="headline-md">W</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Contemporary</span>
+          </a>
+          <a href="#brand-biba" class="p-gutter-lg bg-light-surface-container-low rounded-sm border border-light-outline-variant/60 flex flex-col items-center justify-center text-center gap-gutter-xs hover:bg-light-surface-container">
+            <span class="font-headline text-headline-md tracking-widest text-light-on-surface" data-design-text-token="headline-md">BIBA</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Festive Craft</span>
+          </a>
+          <a href="#brand-wishful" class="p-gutter-lg bg-light-surface-container-low rounded-sm border border-light-outline-variant/60 flex flex-col items-center justify-center text-center gap-gutter-xs hover:bg-light-surface-container">
+            <span class="font-headline text-headline-md italic text-light-on-surface" data-design-text-token="headline-md">Wishful</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Evening Edit</span>
+          </a>
+          <a href="#brand-jaipore" class="p-gutter-lg bg-light-surface-container-low rounded-sm border border-light-outline-variant/60 flex flex-col items-center justify-center text-center gap-gutter-xs hover:bg-light-surface-container">
+            <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Jaipore</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Handblock</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- New Arrivals -->
+      <section id="new-arrivals" class="px-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <div>
+            <span class="font-label text-label-sm uppercase text-light-primary block" data-design-text-token="label-sm">Just Landed In Store</span>
+            <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">New Arrivals</h2>
+          </div>
+          <a href="#catalogue" class="font-label text-label-md uppercase border-b border-light-on-surface text-light-on-surface pb-0.5" data-design-text-token="label-md">View All</a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col bg-light-surface-container-low rounded-sm overflow-hidden border border-light-outline-variant/50 h-full">
+            <div class="relative aspect-[3/4] bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxpwnmYGuXjGqLOtFJMYJmoWjCU--ikkFAo6l_NnolKMG-dR_Xle2peEA5GvnYDcsSD4cw50qrkto6TBt6bR_en-YdXQKdxZPsamObIGtjSz8PuLaFw5KxDVRTzZtz-m53Mw-p_yh0yX_mnMuzqC0x47MEJMi86JzUVyRYzugFpfpKJiKR4J3RpZ2TVUeNOI2QWuX9Edmz4Lg0bTT3L9uvu032Aghuq3ty1QrGNqUbEmW9h7dythBZfJD5fqVt" alt="Ivory Chanderi Straight Kurti by W" class="w-full h-full object-cover object-top">
+              <button type="button" aria-label="Save Ivory Chanderi Kurti to wishlist" class="absolute top-2 right-2 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 flex items-center justify-center text-light-on-surface">
+                <span class="material-symbols-outlined text-[18px]">favorite</span>
+              </button>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">W</span>
+                <h3 class="font-body text-title-md text-light-on-surface line-clamp-1" data-design-text-token="title-md">Ivory Chanderi Kurti</h3>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline gap-gutter-sm">
+                  <span class="font-body text-body-md font-medium text-light-on-surface tabular-nums" data-design-text-token="body-md">₹2,499</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="body-sm">₹3,299</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">S · M · L · XL</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col bg-light-surface-container-low rounded-sm overflow-hidden border border-light-outline-variant/50 h-full">
+            <div class="relative aspect-[3/4] bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrATln_UtD0uSWZg8URn9ZP7Iwgh6-w-KUbElHkKYJhlqljN8vsrh7wBVNlZxCnpm96ZVTkZToXlnPm_KsTiS5YgEX54wXAcIvn_Cm0ne1K720mI7U5Bu2pmJH_Rz7HFGmwsfd0hbVy90K937fk49rmWuHi7AHpTWYpyWHab87YJ8Sy-9SI2gb0N3Rhk9nnd0mcXg5wqF0RXou1y5CeyEp3ikyOL-wriF4bB94_YKz23dmZTMACUmBP8skJJbnfNj6gcgg" alt="Terracotta Block-Print Anarkali by Biba" class="w-full h-full object-cover object-top">
+              <button type="button" aria-label="Save Terracotta Anarkali to wishlist" class="absolute top-2 right-2 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 flex items-center justify-center text-light-primary">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+              </button>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">BIBA</span>
+                <h3 class="font-body text-title-md text-light-on-surface line-clamp-1" data-design-text-token="title-md">Terracotta Anarkali</h3>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline gap-gutter-sm">
+                  <span class="font-body text-body-md font-medium text-light-on-surface tabular-nums" data-design-text-token="body-md">₹3,899</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">M · L · XL</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col bg-light-surface-container-low rounded-sm overflow-hidden border border-light-outline-variant/50 h-full">
+            <div class="relative aspect-[3/4] bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkvVl0RvtwOjhzo_RxspsOO_04LvoRq1Ov6Lt0RB-z8Vwlke1nLkf7fXEipv0h1uJhxUZMkEwG4SFY1ntvN1pta4GDGCXExj13NAAPka9T62vOCkwNhozxc80hLAxV3qpuPTM8dEG8ZRwsV2_2JT0CZ_gnecdwAd1DO11pOsjnXYA6iL9lN5cHaxNXr33Hck07duqS68Wtq49zVAmifkXqkKk_lTyx49jRj5MMd_vmH6GXVjkRv8Da6WbRj_LzBA" alt="Emerald Zari Festive Kurta by Wishful" class="w-full h-full object-cover object-top">
+              <button type="button" aria-label="Save Emerald Zari Kurta to wishlist" class="absolute top-2 right-2 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 flex items-center justify-center text-light-on-surface">
+                <span class="material-symbols-outlined text-[18px]">favorite</span>
+              </button>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">WISHFUL</span>
+                <h3 class="font-body text-title-md text-light-on-surface line-clamp-1" data-design-text-token="title-md">Emerald Zari Kurta</h3>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline gap-gutter-sm">
+                  <span class="font-body text-body-md font-medium text-light-on-surface tabular-nums" data-design-text-token="body-md">₹4,599</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="body-sm">₹5,499</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">S · M · L</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col bg-light-surface-container-low rounded-sm overflow-hidden border border-light-outline-variant/50 h-full">
+            <div class="relative aspect-[3/4] bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdu5x3U3s6-2ootXOy0PrmjXfmNTZ6LuCWGjDg47ZpSlxVIqY7Q9D9d2UVOHLLnvabOgsXXhzwXak_1XJ5qLdpOyKAs1Ixe9W4lizK6Th5X9Y1_J0b2vyBO1BGf4P_HEu2ZDFUTHmfo79x_W_T-MUY0GDSdIODzDCWIFUwSuqIrwP2qyphqnvads2j1uRECit-tJQRyLaBgS9Yyd2mtTuIU3SEX9eslsFK7Jc900jdkWZtshHsbGLpYooLHVBoZQ" alt="Mustard Jaipuri Cotton Kurti by Jaipore" class="w-full h-full object-cover object-top">
+              <button type="button" aria-label="Save Mustard Jaipuri Kurti to wishlist" class="absolute top-2 right-2 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 flex items-center justify-center text-light-on-surface">
+                <span class="material-symbols-outlined text-[18px]">favorite</span>
+              </button>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">JAIPORE</span>
+                <h3 class="font-body text-title-md text-light-on-surface line-clamp-1" data-design-text-token="title-md">Mustard Block Kurti</h3>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline gap-gutter-sm">
+                  <span class="font-body text-body-md font-medium text-light-on-surface tabular-nums" data-design-text-token="body-md">₹1,799</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">S · M · L · XL</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Explore Collections -->
+      <section class="px-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Explore Collections</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <a href="#festive-edit" class="relative aspect-[4/3] rounded-sm overflow-hidden bg-light-surface-container group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-s1sHgT1_FAbWV7HMV7oTH6QiE6DFRnd1FRCJSiDn7gxpPPEOb9rKWzXSa2Y67Tqhg8dPBN1LWBQu_PftNj1iUBAvKtpCjzwGnNjoN_32etGISlLcm23DsLW4nYsVofqDMJLpG8RkU1v6GcUuaTNitGut4IjbF4yAeQogpHXj7rCRvD_9LzRUpBeYI-hH8GUwvI5YjZIQccLnLDkPzoX__j_trSCdurQP-IrFWhWfkVKxVVYMri1DaNhj" alt="Festive Silk and Chanderi Collection" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-light-on-surface/90 via-light-on-surface/40 to-transparent"></div>
+            <div class="absolute bottom-0 inset-x-0 p-gutter-xl text-light-on-primary">
+              <span class="font-label text-label-sm uppercase tracking-widest text-light-on-primary block" data-design-text-token="label-sm">24 STYLES IN STORE</span>
+              <h3 class="font-headline text-headline-md mt-gutter-xs" data-design-text-token="headline-md">Festive Chanderi &amp; Silk</h3>
+            </div>
+          </a>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <a href="#daily-cotton" class="p-gutter-lg bg-light-surface-container-low rounded-sm border border-light-outline-variant/60 flex flex-col justify-between min-h-[140px] hover:bg-light-surface-container">
+              <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">Everyday</span>
+              <div>
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Workwear Cotton</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Breathable straight cuts</p>
+              </div>
+            </a>
+            <a href="#anarkali-edit" class="p-gutter-lg bg-light-secondary-container rounded-sm flex flex-col justify-between min-h-[140px] hover:opacity-95">
+              <span class="font-label text-label-sm uppercase text-light-on-secondary-container" data-design-text-token="label-sm">Occasion</span>
+              <div>
+                <h3 class="font-headline text-headline-md text-light-on-secondary-container" data-design-text-token="headline-md">Flared Anarkalis</h3>
+                <p class="font-body text-body-sm text-light-on-secondary-container/80 mt-gutter-xs" data-design-text-token="body-sm">Biba &amp; Wishful exclusives</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shop by Price -->
+      <section class="px-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Shop by Price</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+          <a href="#under-500" class="min-h-12 px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between hover:bg-light-surface-container">
+            <span class="font-body text-body-md font-medium tabular-nums" data-design-text-token="body-md">Less than ₹500</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">arrow_forward</span>
+          </a>
+          <a href="#500-1000" class="min-h-12 px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between hover:bg-light-surface-container">
+            <span class="font-body text-body-md font-medium tabular-nums" data-design-text-token="body-md">₹500 – ₹1,000</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">arrow_forward</span>
+          </a>
+          <a href="#1000-1500" class="min-h-12 px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between hover:bg-light-surface-container">
+            <span class="font-body text-body-md font-medium tabular-nums" data-design-text-token="body-md">₹1,000 – ₹1,500</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">arrow_forward</span>
+          </a>
+          <a href="#1500-2500" class="min-h-12 px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between hover:bg-light-surface-container">
+            <span class="font-body text-body-md font-medium tabular-nums" data-design-text-token="body-md">₹1,500 – ₹2,500</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">arrow_forward</span>
+          </a>
+          <a href="#2500-3500" class="min-h-12 px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between hover:bg-light-surface-container">
+            <span class="font-body text-body-md font-medium tabular-nums" data-design-text-token="body-md">₹2,500 – ₹3,500</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">arrow_forward</span>
+          </a>
+          <a href="#3500-5000" class="min-h-12 px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between hover:bg-light-surface-container">
+            <span class="font-body text-body-md font-medium tabular-nums" data-design-text-token="body-md">₹3,500 – ₹5,000</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">arrow_forward</span>
+          </a>
+          <a href="#5000-plus" class="col-span-2 sm:col-span-2 min-h-12 px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between hover:bg-light-surface-container">
+            <span class="font-body text-body-md font-medium tabular-nums" data-design-text-token="body-md">₹5,000+</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Current Offers -->
+      <section class="px-gutter-lg">
+        <div class="p-gutter-xl bg-light-tertiary text-light-on-tertiary rounded-sm flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm uppercase tracking-widest text-light-on-tertiary/80" data-design-text-token="label-sm">THIS WEEK ONLY · IN BOUTIQUE</span>
+          <h2 class="font-headline text-headline-lg-mobile text-balance" data-design-text-token="headline-lg-mobile">Up to 40% Off Selected Biba &amp; W Styles</h2>
+          <p class="font-body text-body-md text-light-on-tertiary/85 max-w-prose" data-design-text-token="body-md">
+            Exclusive end-of-season savings available exclusively at our physical store counter.
+          </p>
+          <div class="pt-gutter-sm">
+            <a href="#offers" class="inline-flex items-center gap-gutter-xs border-b border-light-on-tertiary pb-1 font-label text-label-md uppercase tracking-wider" data-design-text-token="label-md">
+              View All Offers
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visit Our Store & Stay Connected -->
+      <section id="visit-store" class="px-gutter-lg flex flex-col gap-gutter-md">
+        <div class="rounded-sm overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+          <div class="aspect-video w-full overflow-hidden bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBH7DUgmU9OZZNCciZqKifXo3X2g0CTAfu9JvEdbrQmdduarSHeGlbMQqZxVtA0WYrcbhWkPexdylzXt-eEYHejRS1wEo0ti7L7VQVs2GENOQf4PYz-UQFwHyaSFN7xKubvxFf2G46CSrQs8MNnRteC73zG9NjC6g5CkWS0mfB9hvS3IeUOjGkDwdS1x_DyKlfHVnJmup1v3ZoxPOI7xVkdv4UP_hQm6nAJoglnvSPVAdHUIO9zXzZrZi8CYA" alt="Brand Shopee boutique interior" class="w-full h-full object-cover">
+          </div>
+          <div class="p-gutter-xl flex flex-col gap-gutter-md">
+            <div>
+              <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">Physical Boutique</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface mt-gutter-xs" data-design-text-token="headline-md">Visit Brand Shopee</h2>
+            </div>
+            <div class="flex flex-col gap-gutter-sm text-body-md text-light-on-surface-variant">
+              <p class="flex items-start gap-gutter-sm" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0 mt-0.5">location_on</span>
+                <span>Shop No. 14, Heritage Arcade, MG Road (Placeholder Address)</span>
+              </p>
+              <p class="flex items-center gap-gutter-sm" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0">schedule</span>
+                <span>Tue – Sun · 10:30 AM – 8:30 PM (Mon Closed)</span>
+              </p>
+              <p class="flex items-center gap-gutter-sm tabular-nums" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0">call</span>
+                <span>+91 98765 00000 (Placeholder)</span>
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+              <a href="#maps" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary uppercase tracking-wider">
+                <span class="material-symbols-outlined text-[18px]">directions</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Get Directions</span>
+              </a>
+              <a href="#whatsapp" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm border border-light-on-surface text-light-on-surface uppercase tracking-wider">
+                <span class="material-symbols-outlined text-[18px]">chat</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">WhatsApp Store</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stay Connected -->
+        <div class="p-gutter-xl bg-light-surface-container rounded-sm flex flex-col gap-gutter-md text-center">
+          <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Stay Connected</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Get first-look alerts when new W, Biba, and Jaipore arrivals hit our racks.
+          </p>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <a href="#instagram" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Instagram</span>
+            </a>
+            <a href="#community" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]">groups</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="px-gutter-lg py-gutter-xl mt-gutter-lg border-t border-light-outline-variant/60 text-center flex flex-col gap-gutter-xs">
+      <p class="font-label text-label-md uppercase tracking-widest text-light-on-surface" data-design-text-token="label-md">BRAND SHOPEE</p>
+      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Women&#39;s Ethnic Wear Boutique · Browse Online, Shop In Store</p>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Primary" class="fixed bottom-0 inset-x-0 z-40 bg-light-surface border-t border-light-outline-variant h-16 px-gutter-sm flex items-center justify-around">
+      <a href="#home" class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="#catalogue" class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">grid_view</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Catalogue</span>
+      </a>
+      <a href="#offers" class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">local_offer</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Offers</span>
+      </a>
+      <a href="#wishlist" class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">favorite</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Wishlist</span>
+      </a>
+      <a href="#profile" class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

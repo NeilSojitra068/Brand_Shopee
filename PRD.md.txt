@@ -1,0 +1,884 @@
+# ANTIGRAVITY FRONTEND DEVELOPMENT PROMPT – BRAND SHOPEE
+
+## 1. Project Overview
+
+Build the complete frontend for **Brand Shopee**, a premium women's ethnic wear and fashion catalogue website.
+
+Brand Shopee is a physical retail shop selling kurtis and ethnic wear from brands such as W, Biba, Wishful, Jaipore and other premium brands.
+
+The website will allow customers to explore products, check prices and sizes, discover collections, view promotions and find the physical store.
+
+This is NOT a conventional e-commerce website.
+
+**There must be no shopping cart, checkout, online payment, delivery management or shipment tracking.**
+
+Brand Shopee is a publicly accessible digital product catalogue. Customers do not need an account, login or registration to use any customer-facing functionality. Only the shop owner requires authentication to access the private administration dashboard.
+
+Customers will purchase products directly from the physical store.
+
+Your primary responsibility is to develop a polished, fully functional, responsive frontend based on the approved Google Stitch UI/UX designs.
+
+## 2. Technology Stack
+
+Use the following technologies:
+
+- Next.js with App Router.
+- TypeScript.
+- Tailwind CSS.
+- React components.
+- Supabase JavaScript client.
+- Supabase Auth for authentication.
+- Supabase Storage for product images.
+- Supabase PostgreSQL for application data.
+- Lucide icons where appropriate.
+
+Deployment target:
+- Vercel for the frontend.
+- Supabase for database, authentication and storage.
+
+Do not introduce unnecessary frameworks, libraries or paid services.
+
+## 3. First Step: Analyse the Existing Project
+
+Before writing code:
+
+1. Inspect the existing repository and folder structure.
+2. Check whether Next.js and TypeScript are already configured.
+3. Inspect installed dependencies.
+4. Inspect existing components, assets, configuration and Supabase integration.
+5. Review all Google Stitch UI/UX designs and supplied reference images.
+6. Identify which screens and components are already implemented.
+7. Create an implementation plan.
+
+Do not unnecessarily recreate the project or overwrite working configurations.
+
+Do not delete existing working functionality.
+
+If a design reference is missing, identify the missing screen and create a visually consistent design using the approved design system.
+
+## 4. Design Implementation Rules
+
+The Google Stitch designs approved by the owner are the primary source of truth for the frontend appearance.
+
+Follow the approved designs closely.
+
+Preserve:
+- Colour palette.
+- Typography.
+- Button shapes and styles.
+- Backgrounds.
+- Product card design.
+- Navigation style.
+- Spacing.
+- Borders and shadows.
+- Image proportions.
+- Component styling.
+- Overall visual identity.
+
+Do not independently introduce an unrelated design system.
+
+Do not redesign approved screens without a genuine usability or technical reason.
+
+However, implement responsive adaptations where necessary for smaller devices while preserving the original visual identity.
+
+### Design expectations
+
+Brand Shopee should feel like a premium Indian ethnic fashion boutique.
+
+The experience should be:
+- Elegant.
+- Modern.
+- Clean.
+- Premium.
+- Image-focused.
+- Easy to navigate.
+- Consistent across all pages.
+
+Use the supplied Brand Shopee logo and actual project assets. Do not create a replacement logo.
+
+Avoid excessive animations, unnecessary gradients, generic dashboard templates and decorative elements that do not match the approved design.
+
+## 5. Application Structure
+
+Build two separate frontend experiences:
+
+### A. Customer Website
+
+Public-facing website for browsing products and discovering the store.
+
+### B. Owner Dashboard
+
+Private management interface for the single owner to manage the complete website through a smartphone or computer.
+
+Maintain clear separation between customer and owner routes, layouts, navigation and permissions.
+
+Suggested routes:
+
+```text
+/
+├── /products
+├── /products/[slug]
+├── /brands
+├── /brands/[slug]
+├── /offers
+├── /wishlist
+├── /store
+├── /privacy-policy
+├── /terms
+│
+└── /admin
+    ├── /login
+    ├── /dashboard
+    ├── /products
+    ├── /products/new
+    ├── /products/[id]/edit
+    ├── /brands
+    ├── /promotions
+    └── /settings
+```
+
+You may adjust route names if needed, but maintain equivalent functionality.
+
+## 6. Customer Website – Frontend Requirements
+
+### 6.1 Homepage
+
+Implement all sections from the approved homepage design:
+
+1. Header with Brand Shopee logo and navigation.
+2. Promotional announcement banner.
+3. Hero fashion section.
+4. New arrivals.
+5. Featured brands.
+6. Explore collections.
+7. Shop by price.
+8. Featured kurtis.
+9. Current offers.
+10. Stay Connected with Brand Shopee.
+11. Visit Our Store.
+12. Footer.
+
+Requirements:
+- Fetch products and promotions from Supabase.
+- Display published and available products only.
+- Show actual product photographs.
+- Make product cards clickable.
+- Link brand cards to brand-specific product listings.
+- Make promotional banners clickable when appropriate.
+- Show appropriate loading and empty states.
+
+### 6.2 Product Catalogue
+
+Create a complete catalogue page.
+
+Features:
+- Product search by name.
+- Search by brand.
+- Brand filters.
+- Price filters.
+- Size filters.
+- Sorting.
+- Responsive product grid.
+- Pagination or incremental loading.
+- Clear filters option.
+
+#### Product Sizes
+
+Support exactly these standard size options:
+
+**XS, S, M, L, XL, XXL, XXXL**
+
+Customers must be able to filter products by these sizes.
+
+Only show sizes actually available for each product.
+
+#### Price Filters
+
+Implement these predefined categories:
+
+| Category | Range |
+|---|---|
+| Less than ₹500 | Below ₹500 |
+| ₹500–₹1,000 | ₹500 to ₹1,000 |
+| ₹1,000–₹1,500 | ₹1,000 to ₹1,500 |
+| ₹1,500–₹2,500 | ₹1,500 to ₹2,500 |
+| ₹2,500–₹3,500 | ₹2,500 to ₹3,500 |
+| ₹3,500–₹5,000 | ₹3,500 to ₹5,000 |
+| ₹5,000+ | ₹5,000 and above |
+
+Use non-overlapping boundaries consistently.
+
+Filtering must work correctly with multiple selected filters.
+
+For example:
+- Brand = Biba.
+- Size = XL.
+- Price = ₹1,500–₹2,500.
+
+The result should satisfy all selected filters.
+
+Make filters particularly easy to use on mobile, preferably with a suitable drawer or bottom sheet if that matches the approved design.
+
+### 6.3 Product Cards
+
+Each card must display:
+- Main product photograph.
+- Product name.
+- Brand.
+- Selling price.
+- Original price, if available.
+- Available sizes.
+- Wishlist icon.
+
+Requirements:
+- Consistent image ratios.
+- Proper image loading.
+- Wishlist interaction.
+- Click to open product details.
+- Responsive grid.
+- Proper hover and touch states.
+
+### 6.4 Product Details
+
+Implement:
+- Multiple product images.
+- Swipeable image gallery on mobile.
+- Full-screen image viewing.
+- Product name.
+- Brand.
+- Selling price.
+- Original price.
+- Description.
+- Fabric.
+- Colour.
+- Style.
+- Available sizes.
+- Bust measurements in inches.
+- Product availability.
+- Wishlist button.
+- Share button.
+- Related products.
+
+Bust measurements should be displayed clearly for the relevant sizes.
+
+Do not display unavailable sizes as available.
+
+Do not display products marked sold or hidden.
+
+### 6.5 Wishlist
+
+Implement:
+- Add to wishlist.
+- Remove from wishlist.
+- Wishlist page.
+- Empty wishlist state.
+- Loading and error states.
+- Local browser persistence via `localStorage` (storing product UUIDs only, no login or anonymous Supabase users required).
+
+Prevent duplicate wishlist entries.
+
+Handle deleted, hidden, or unavailable products gracefully.
+
+Note: Wishlists are device/browser-specific and do not synchronize across devices.
+
+### 6.6 Public Customer Access (No Login or Registration)
+
+Customers do not register, log in, or create accounts.
+
+Do not implement:
+- Customer login or signup pages.
+- Phone or email OTP authentication for customers.
+- Customer profile pages or customer auth middleware.
+- Mandatory terms acceptance during registration.
+
+Customers must be able to browse the homepage, catalogue, product details, brands, offers, store info, and wishlist without any authentication interruption.
+
+### 6.9 Offers Page
+
+Display currently published and active promotions.
+
+Each promotion can include:
+- Title.
+- Description.
+- Image.
+- Validity dates, when appropriate.
+
+Automatically exclude expired or inactive promotions from public views.
+
+### 6.10 Store Page
+
+Display:
+- Brand Shopee name.
+- Full store address.
+- Contact phone.
+- WhatsApp number.
+- Google Maps directions.
+- Opening hours.
+- Working days.
+- Weekly holiday.
+
+Implement:
+- Click-to-call.
+- WhatsApp direct chat.
+- Google Maps directions.
+
+All information must come from Supabase store settings.
+
+### 6.11 Stay Connected Section
+
+Implement:
+- Instagram profile link.
+- Visit Instagram button.
+- WhatsApp community invite.
+- Join WhatsApp Community button.
+
+Use separate fields for the direct WhatsApp support number and community invitation link.
+
+### 6.12 Footer
+
+Display:
+- Brand Shopee logo.
+- Short description.
+- Contact details.
+- Store address.
+- Opening hours.
+- Instagram.
+- WhatsApp community.
+- Google Maps directions.
+- Privacy Policy.
+- Terms and Conditions.
+
+All dynamic store details should be loaded from Supabase.
+
+## 7. Owner Dashboard – Frontend Requirements
+
+The owner dashboard is one of the most important parts of this project.
+
+It must be extremely easy to operate from an iPhone or Android phone.
+
+Do not build a desktop-only administration panel.
+
+### 7.1 Owner Login
+
+- Dedicated owner login page (`/admin/login`) using email and password via Supabase Auth.
+- No public owner registration or additional staff accounts.
+- Persist owner session securely using Supabase session management.
+- Check the authenticated user's owner permissions (`role = 'owner'`).
+- Redirect unauthorized users away from owner routes.
+- Handle expired sessions.
+- No Twilio, SMS provider, or per-login email OTP required.
+
+Only one owner account is permitted.
+
+Frontend route protection is not sufficient by itself. Actual permissions must also be enforced through Supabase RLS and server-side authorization.
+
+### 7.2 Dashboard Overview
+
+Display:
+- Total products.
+- Available products.
+- Sold products.
+- Hidden products.
+- Total brands.
+- Active promotions.
+- Recently added products.
+
+Fetch statistics from real database records.
+
+Avoid hardcoded dashboard numbers.
+
+### 7.3 Product Management
+
+Create product listing and management screens.
+
+Features:
+- View all products.
+- Search products.
+- Filter by status.
+- Add product.
+- Edit product.
+- Delete product.
+- Mark as sold.
+- Hide product.
+- Restore product.
+- Save draft.
+
+Clearly distinguish:
+- Available.
+- Sold.
+- Hidden.
+- Draft.
+
+### 7.4 Add/Edit Product Form
+
+Provide fields for:
+- Product name.
+- Brand.
+- Selling price.
+- Original price (optional).
+- Description.
+- Fabric.
+- Colour.
+- Style.
+- Available sizes.
+- Bust measurements.
+- Featured status.
+- Availability.
+
+#### Size Management
+
+Provide selectable size options:
+
+XS, S, M, L, XL, XXL, XXXL.
+
+For each selected size, allow the owner to:
+- Enter bust measurement in inches.
+- Mark that size available or unavailable.
+
+Allow different bust measurements for different sizes.
+
+Validate price and measurement inputs.
+
+### 7.5 Multiple Image Upload System
+
+This is a critical feature.
+
+The owner must be able to upload multiple photographs to one product listing.
+
+Provide:
+- Camera capture on supported devices.
+- Gallery selection.
+- Multiple image selection.
+- Image previews.
+- Upload progress.
+- Remove individual photographs.
+- Set cover image.
+- Reorder images.
+- Add photographs while editing an existing product.
+- Retry failed uploads.
+
+Implement image upload through Supabase Storage.
+
+Requirements:
+- Compress and resize large images appropriately.
+- Validate file type and file size.
+- Show upload progress.
+- Handle network interruption.
+- Avoid duplicate uploads.
+- Prevent saving a product with broken image references.
+- Clean up unused images safely when deleting products.
+
+Use mobile-friendly file inputs with appropriate camera/gallery capture support. Do not assume that every browser exposes the same camera interface.
+
+### 7.6 Product Status Management
+
+Available:
+- Product visible to customers.
+
+Sold:
+- Product hidden from public catalogue.
+- Product retained in owner dashboard.
+
+Hidden:
+- Product removed from public catalogue.
+- Product retained in owner dashboard.
+
+Restore:
+- Owner can restore a sold or hidden product.
+
+Permanent delete:
+- Confirmation required.
+- Remove product and safely associated image files.
+
+Individual sizes must have independent availability.
+
+If one size becomes unavailable but other sizes remain available, the product should remain visible.
+
+### 7.7 Brand Management
+
+Implement:
+- Brand list.
+- Add brand.
+- Edit brand.
+- Upload brand logo/image.
+- Delete brand where permitted.
+- Mark brand as featured.
+- Associate products with brands.
+
+Prevent accidental deletion of brands that are still associated with products, or handle associations safely.
+
+### 7.8 Promotions Management
+
+Implement:
+- Promotion list.
+- Add promotion.
+- Edit promotion.
+- Upload promotional image.
+- Start date.
+- End date.
+- Draft.
+- Published.
+- Inactive.
+- Expired.
+
+Allow the owner to:
+- Publish.
+- Deactivate.
+- Edit.
+- Delete.
+
+Automatically exclude expired promotions from the public website.
+
+### 7.9 Store Settings
+
+Provide editable fields for:
+- Store name.
+- Address.
+- Phone number.
+- WhatsApp direct support number.
+- Instagram URL.
+- WhatsApp community invitation URL.
+- Google Maps URL.
+- Opening time.
+- Closing time.
+- Working days.
+- Weekly holiday.
+- Logo and other required store information.
+
+Ensure updates appear on the customer website.
+
+## 8. Supabase Integration
+
+Use Supabase as the actual data source.
+
+Create a clean reusable integration layer.
+
+Suggested structure:
+
+```text
+lib/
+  supabase/
+    client.ts
+    server.ts
+  services/
+    products.ts
+    brands.ts
+    promotions.ts
+    wishlist.ts
+    store-settings.ts
+```
+
+The exact structure may be improved if necessary.
+
+Requirements:
+- Reusable data-fetching functions.
+- Reusable database operations.
+- Proper TypeScript types.
+- Error handling.
+- Loading states.
+- Empty states.
+- Form validation.
+- Secure session management.
+
+Never hardcode production product data.
+
+Do not use mock data as a replacement for actual Supabase integration.
+
+If Supabase is not configured yet, build a clearly separated development fallback so the UI can be tested without confusing mock data with production data.
+
+Use environment variables.
+
+Create an `.env.example` containing variable names only.
+
+Never expose the service-role key in frontend code.
+
+## 9. Reusable Components
+
+Build reusable components rather than duplicating UI.
+
+Suggested components:
+
+```text
+components/
+  layout/
+    Header.tsx
+    Footer.tsx
+    MobileNavigation.tsx
+
+  products/
+    ProductCard.tsx
+    ProductGrid.tsx
+    ProductGallery.tsx
+    ProductFilters.tsx
+    PriceFilter.tsx
+    SizeFilter.tsx
+    WishlistButton.tsx
+
+  admin/
+    AdminSidebar.tsx
+    AdminMobileNavigation.tsx
+    DashboardStatCard.tsx
+    ProductForm.tsx
+    MultiImageUploader.tsx
+    ProductStatusBadge.tsx
+
+  common/
+    Button.tsx
+    Input.tsx
+    Select.tsx
+    Modal.tsx
+    ConfirmDialog.tsx
+    LoadingState.tsx
+    EmptyState.tsx
+    ErrorState.tsx
+```
+
+Reuse the same design tokens and component styles throughout the application.
+
+## 10. Mobile-First Requirements
+
+Mobile responsiveness is a mandatory requirement, not a later enhancement.
+
+Test and optimise for:
+
+- iPhone Safari.
+- iPhone Chrome.
+- Android Chrome.
+- Tablets.
+- Desktop.
+
+Requirements:
+- No horizontal overflow.
+- Touch-friendly controls.
+- Appropriate safe-area spacing.
+- Readable typography.
+- Responsive images.
+- Mobile-friendly product filters.
+- Smooth product image galleries.
+- Proper keyboard behaviour.
+- Mobile-friendly forms.
+- Easy image uploads.
+- Dashboard navigation designed for small screens.
+
+The owner must be able to complete the following tasks from a smartphone:
+
+1. Log in.
+2. Add a product.
+3. Take product photographs.
+4. Upload multiple photographs.
+5. Select sizes.
+6. Enter bust measurements.
+7. Enter prices.
+8. Save the product.
+9. Edit a product.
+10. Mark a product sold.
+11. Restore a product.
+12. Publish an offer.
+13. Update store information.
+
+## 11. PWA Requirements
+
+Implement PWA support where practical:
+
+- Web manifest.
+- Application icons.
+- Service worker.
+- Installability.
+- Standalone display mode.
+- Update handling.
+
+Do not cache private owner or customer information insecurely.
+
+Do not serve outdated product prices or availability as though they were current.
+
+## 12. UX and Error Handling
+
+Every important action must provide visible feedback.
+
+Examples:
+
+- Product successfully saved.
+- Product successfully updated.
+- Product marked as sold.
+- Product restored.
+- Image upload failed.
+- Image upload completed.
+- Promotion published.
+- Session expired.
+- Network connection unavailable.
+
+Implement:
+- Loading indicators.
+- Disabled submit buttons during requests.
+- Duplicate submission prevention.
+- Confirmation dialogs for destructive operations.
+- Form validation.
+- Unsaved changes warnings.
+- Retry actions.
+
+Avoid browser alert boxes for normal application interactions. Use consistent in-app notifications and dialogs.
+
+## 13. Performance
+
+Optimise the frontend for mobile devices and weaker connections.
+
+Requirements:
+- Next.js image optimisation where appropriate.
+- Lazy loading.
+- Responsive image sizes.
+- Efficient database requests.
+- Pagination.
+- Minimal unnecessary JavaScript.
+- Avoid unnecessary rerenders.
+- Avoid layout shifts.
+- Use appropriate caching.
+- Load below-the-fold content efficiently.
+
+## 14. Accessibility
+
+Implement:
+- Semantic HTML.
+- Accessible labels.
+- Keyboard navigation.
+- Visible focus states.
+- Sufficient colour contrast.
+- Alt text for product photographs.
+- Accessible dialogs.
+- Proper form error messages.
+- Touch targets suitable for mobile users.
+
+## 15. Security
+
+Frontend security requirements:
+
+- Never expose service-role keys.
+- Do not trust frontend role checks alone.
+- Protect owner routes.
+- Validate form inputs.
+- Use secure authentication sessions.
+- Handle unauthorized responses.
+- Do not expose private customer information.
+- Do not allow customers to perform owner operations.
+- Use Supabase RLS and secure server-side operations.
+
+## 16. Testing Requirements
+
+Test the following before declaring frontend development complete.
+
+### Customer Tests
+- Homepage loads correctly.
+- Catalogue displays actual products.
+- Search works.
+- Brand filters work.
+- All seven price categories work.
+- All seven size options work.
+- Multiple filters work together.
+- Product details load correctly.
+- Product galleries work.
+- Wishlist works without login and persists locally.
+- Store links work.
+- Offers display correctly.
+- No customer login or signup UI remains.
+
+### Owner Tests
+- Owner login works.
+- Unauthorized users cannot access owner pages.
+- Dashboard statistics are accurate.
+- Product creation works.
+- Product editing works.
+- Multiple image uploads work.
+- Camera/gallery selection works on mobile.
+- Image reordering works.
+- Cover image selection works.
+- Size and bust measurements save correctly.
+- Individual size availability works.
+- Product sold/hidden/restore actions work.
+- Permanent deletion works safely.
+- Brand management works.
+- Promotion management works.
+- Store settings update correctly.
+
+### Responsive Tests
+- iPhone Safari.
+- Android Chrome.
+- Desktop browser.
+- Different screen widths.
+- No horizontal scrolling.
+- Forms and image upload controls work on mobile.
+
+## 17. Development Workflow
+
+Work in clear stages.
+
+### Stage 1 – Repository and Design Audit
+- Inspect project.
+- Review Google Stitch designs.
+- Review assets.
+- Create implementation plan.
+
+### Stage 2 – Frontend Foundation
+- Configure layouts.
+- Configure design tokens.
+- Configure reusable components.
+- Configure responsive navigation.
+- Configure Supabase client.
+
+### Stage 3 – Customer Website
+- Homepage.
+- Catalogue.
+- Search and filters.
+- Product details.
+- Wishlist (localStorage).
+- Offers.
+- Store information.
+
+### Stage 4 – Owner Authentication
+- Email/password login via Supabase Auth.
+- Session persistence.
+- Owner role authorization & logout.
+
+### Stage 5 – Owner Dashboard
+- Owner login.
+- Overview.
+- Product management.
+- Image uploads.
+- Brands.
+- Promotions.
+- Store settings.
+
+### Stage 6 – Integration and Testing
+- Connect actual Supabase data.
+- Test all CRUD operations.
+- Test RLS and permissions.
+- Test mobile functionality.
+- Fix errors.
+
+### Stage 7 – Production Preparation
+- Run TypeScript checks.
+- Run lint.
+- Run production build.
+- Fix all critical issues.
+- Verify environment variables.
+- Prepare Vercel deployment.
+
+Do not claim a stage is complete unless it has actually been implemented and tested.
+
+## 18. Final Instructions
+
+1. Build the real working frontend, not just a collection of static screens.
+2. Follow the approved Google Stitch designs.
+3. Prioritise excellent iPhone and Android usability.
+4. Use reusable, maintainable TypeScript components.
+5. Integrate Supabase properly.
+6. Keep customer and owner interfaces separate.
+7. Implement every feature listed in this prompt.
+8. Do not add cart, checkout, online payments or delivery features.
+9. Do not replace actual functionality with decorative buttons.
+10. Do not leave important buttons or forms non-functional.
+11. Do not hardcode product data in production.
+12. Do not expose secrets.
+13. Do not unnecessarily modify working project configurations.
+14. Fix TypeScript, lint and build errors.
+15. Report completed work, remaining work and any blockers honestly.
+
+**Final objective:** Deliver a premium, production-ready, mobile-first Brand Shopee frontend with a fully functional customer catalogue and a smartphone-friendly owner dashboard, connected to Supabase and ready for Vercel deployment.
