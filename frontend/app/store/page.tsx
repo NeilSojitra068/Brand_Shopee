@@ -26,6 +26,9 @@ export default async function StorePage() {
   const bannerPromo = promotions.find((p) => p.is_banner) ?? promotions[0] ?? null;
   const cleanPhone = storeSettings.phone.replace(/\s+/g, "");
   const cleanWhatsapp = storeSettings.whatsapp_number.replace(/\D/g, "");
+  const mapsUrl = storeSettings.google_maps_url.trim();
+  const instagramUrl = storeSettings.instagram_url.trim();
+  const communityUrl = storeSettings.whatsapp_community_url.trim();
 
   return (
     <CustomerShell storeSettings={storeSettings} bannerPromo={bannerPromo}>
@@ -120,57 +123,67 @@ export default async function StorePage() {
                   Call Store
                 </a>
               )}
-              <a
-                href={`https://wa.me/${cleanWhatsapp}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-sm border border-light-on-surface text-light-on-surface font-label text-label-md uppercase hover:bg-light-surface-container"
-              >
-                <MessageCircle className="w-4 h-4" />
-                WhatsApp
-              </a>
-              <a
-                href={storeSettings.google_maps_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-md uppercase hover:bg-light-primary-container"
-              >
-                <Navigation className="w-4 h-4" />
-                Directions
-              </a>
+              {cleanWhatsapp && (
+                <a
+                  href={`https://wa.me/${cleanWhatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-sm border border-light-on-surface text-light-on-surface font-label text-label-md uppercase hover:bg-light-surface-container"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp
+                </a>
+              )}
+              {mapsUrl && (
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-md uppercase hover:bg-light-primary-container"
+                >
+                  <Navigation className="w-4 h-4" />
+                  Directions
+                </a>
+              )}
             </div>
           </div>
         </div>
 
-        <div className="p-gutter-xl bg-light-surface-container rounded-sm flex flex-col gap-gutter-md items-center text-center">
-          <h2 className="font-headline text-headline-md text-light-on-surface">
-            Stay Connected
-          </h2>
-          <p className="font-body text-body-sm text-light-on-surface-variant max-w-md">
-            Follow our latest arrivals and festive edits on Instagram or join our
-            WhatsApp Community.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm w-full max-w-md">
-            <a
-              href={storeSettings.instagram_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md uppercase"
-            >
-              <Instagram className="w-4 h-4" />
-              Visit Instagram
-            </a>
-            <a
-              href={storeSettings.whatsapp_community_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md uppercase"
-            >
-              <Users className="w-4 h-4" />
-              Join WhatsApp Community
-            </a>
-          </div>
-        </div>
+          {(instagramUrl || communityUrl) && (
+            <div className="p-gutter-xl bg-light-surface-container rounded-sm flex flex-col gap-gutter-md items-center text-center">
+              <h2 className="font-headline text-headline-md text-light-on-surface">
+                Stay Connected
+              </h2>
+              <p className="font-body text-body-sm text-light-on-surface-variant max-w-md">
+                Follow our latest arrivals and festive edits on Instagram or join our
+                WhatsApp Community.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm w-full max-w-md">
+                {instagramUrl && (
+                  <a
+                    href={instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md uppercase"
+                  >
+                    <Instagram className="w-4 h-4" />
+                    Visit Instagram
+                  </a>
+                )}
+                {communityUrl && (
+                  <a
+                    href={communityUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md uppercase"
+                  >
+                    <Users className="w-4 h-4" />
+                    Join WhatsApp Community
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
       </div>
     </CustomerShell>
   );

@@ -75,5 +75,10 @@ export function createApp(options: CreateAppOptions = {}) {
     return c.json({ error: "Not found." }, 404);
   });
 
+  app.onError((err, c) => {
+    console.error("Unhandled backend error:", err);
+    return c.json({ error: "Internal server error." }, 500);
+  });
+
   return app;
 }
