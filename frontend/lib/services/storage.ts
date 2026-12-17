@@ -1,3 +1,5 @@
+import { adminFetch } from "@/lib/api-client";
+
 const MAX_FILE_SIZE_MB = 12;
 const ALLOWED_TYPES = [
   "image/jpeg",
@@ -93,7 +95,7 @@ export async function uploadImageToStorage(
   );
   formData.append("folder", folder);
 
-  const res = await fetch("/api/admin/storage", {
+  const res = await adminFetch("/api/admin/storage", {
     method: "POST",
     body: formData,
   });
@@ -112,7 +114,7 @@ export async function uploadImageToStorage(
 export async function deleteStorageFiles(paths: string[]): Promise<void> {
   if (paths.length === 0) return;
 
-  await fetch("/api/admin/storage", {
+  await adminFetch("/api/admin/storage", {
     method: "DELETE",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ paths }),

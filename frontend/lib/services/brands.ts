@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/client";
+import { adminFetch } from "@/lib/api-client";
 import { DEV_BRANDS, DEV_PRODUCTS } from "@/lib/dev-fallback";
 import type { Brand } from "@/types/database";
 
@@ -74,7 +75,7 @@ export interface SaveBrandInput {
 }
 
 export async function createBrand(input: SaveBrandInput): Promise<Brand> {
-  const res = await fetch("/api/admin/brands", {
+  const res = await adminFetch("/api/admin/brands", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),
@@ -88,7 +89,7 @@ export async function updateBrand(
   id: string,
   input: SaveBrandInput
 ): Promise<Brand> {
-  const res = await fetch(`/api/admin/brands/${encodeURIComponent(id)}`, {
+  const res = await adminFetch(`/api/admin/brands/${encodeURIComponent(id)}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),
@@ -99,7 +100,7 @@ export async function updateBrand(
 }
 
 export async function deleteBrand(id: string): Promise<void> {
-  const res = await fetch(`/api/admin/brands/${encodeURIComponent(id)}`, {
+  const res = await adminFetch(`/api/admin/brands/${encodeURIComponent(id)}`, {
     method: "DELETE",
   });
   const payload = await res.json();

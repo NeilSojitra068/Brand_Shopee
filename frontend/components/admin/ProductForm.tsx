@@ -7,6 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import { STANDARD_SIZES } from "@/lib/constants";
 import { createProduct, updateProduct } from "@/lib/services/products";
 import { createBrand } from "@/lib/services/brands";
+import { adminFetch } from "@/lib/api-client";
 import { useToast } from "@/components/common/ToastProvider";
 import { Button } from "@/components/common/Button";
 import { Input } from "@/components/common/Input";
@@ -111,7 +112,7 @@ export function ProductForm({ brands, existingProduct }: ProductFormProps) {
         .map((img) => img.storage_path as string);
 
       if (unpersistedPaths.length > 0) {
-        fetch("/api/admin/storage", {
+        adminFetch("/api/admin/storage", {
           method: "DELETE",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ paths: unpersistedPaths }),

@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/client";
+import { adminFetch } from "@/lib/api-client";
 import { DEV_STORE_SETTINGS } from "@/lib/dev-fallback";
 import type { StoreSettings } from "@/types/database";
 
@@ -26,7 +27,7 @@ export type UpdateStoreSettingsInput = Omit<StoreSettings, "id" | "updated_at">;
 export async function updateStoreSettings(
   input: UpdateStoreSettingsInput
 ): Promise<StoreSettings> {
-  const res = await fetch("/api/admin/settings", {
+  const res = await adminFetch("/api/admin/settings", {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),

@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/client";
+import { adminFetch } from "@/lib/api-client";
 import { DEV_PRODUCTS } from "@/lib/dev-fallback";
 import { matchesPriceRange } from "@/lib/constants";
 import type {
@@ -357,7 +358,7 @@ export async function getOwnerProductById(id: string): Promise<Product | null> {
 }
 
 export async function createProduct(input: SaveProductInput): Promise<Product> {
-  const res = await fetch("/api/admin/products", {
+  const res = await adminFetch("/api/admin/products", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),
@@ -373,7 +374,7 @@ export async function updateProduct(
   id: string,
   input: SaveProductInput
 ): Promise<Product> {
-  const res = await fetch(`/api/admin/products/${encodeURIComponent(id)}`, {
+  const res = await adminFetch(`/api/admin/products/${encodeURIComponent(id)}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),
@@ -389,7 +390,7 @@ export async function updateProductStatus(
   id: string,
   status: ProductStatus
 ): Promise<void> {
-  const res = await fetch(
+  const res = await adminFetch(
     `/api/admin/products/${encodeURIComponent(id)}/status`,
     {
       method: "PATCH",
@@ -404,7 +405,7 @@ export async function updateProductStatus(
 }
 
 export async function deleteProductPermanently(id: string): Promise<void> {
-  const res = await fetch(`/api/admin/products/${encodeURIComponent(id)}`, {
+  const res = await adminFetch(`/api/admin/products/${encodeURIComponent(id)}`, {
     method: "DELETE",
   });
   const payload = await res.json();

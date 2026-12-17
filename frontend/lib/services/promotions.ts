@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/client";
+import { adminFetch } from "@/lib/api-client";
 import { DEV_PROMOTIONS } from "@/lib/dev-fallback";
 import type { Promotion, PromotionStatus } from "@/types/database";
 
@@ -63,7 +64,7 @@ export interface SavePromotionInput {
 export async function createPromotion(
   input: SavePromotionInput
 ): Promise<Promotion> {
-  const res = await fetch("/api/admin/promotions", {
+  const res = await adminFetch("/api/admin/promotions", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),
@@ -77,20 +78,26 @@ export async function updatePromotion(
   id: string,
   input: Partial<SavePromotionInput>
 ): Promise<Promotion> {
-  const res = await fetch(`/api/admin/promotions/${encodeURIComponent(id)}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(input),
-  });
+  const res = await adminFetch(
+    `/api/admin/promotions/${encodeURIComponent(id)}`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    }
+  );
   const payload = await res.json();
   if (!res.ok) throw new Error(payload.error ?? "Failed to update promotion.");
   return payload.promotion as Promotion;
 }
 
 export async function deletePromotion(id: string): Promise<void> {
-  const res = await fetch(`/api/admin/promotions/${encodeURIComponent(id)}`, {
-    method: "DELETE",
-  });
+  const res = await adminFetch(
+    `/api/admin/promotions/${encodeURIComponent(id)}`,
+    {
+      method: "DELETE",
+    }
+  );
   const payload = await res.json();
   if (!res.ok) throw new Error(payload.error ?? "Failed to delete promotion.");
 }
